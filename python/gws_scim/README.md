@@ -32,19 +32,19 @@ This script is designed to simulate SCIM (System for Cross-domain Identity Manag
    pip install -r requirements.txt
    ```
 
-2. Set up your environment variables in a `.env` file (`cp .env.example .env`):
+2. Create temporary Britive credentials and set the Google Workspace scan settings in `.env` (`cp .env.example .env`).
+
+   ```sh
+   eval "$(pybritive tokens create --tenant <tenant> --mode env)"
+   ```
 
    ```
-   BRITIVE_TENANT=<Britive Tenant name>
-   BRITIVE_API_TOKEN=<Britive API token>
    APP_GROUP=<Your Application Group Name>
    GROUP_PREFIX=<Prefix for Britive Group>
    APP_ID=<Application ID>
    IDP_ID=<Identity Provider ID>
    ```
 
-- `BRITIVE_TENANT`: In order to obtain the tenant name, reference the Britive URL used to login to the UI. If the URL is `https://example.britive-app.com` then the tenant name will be `example`.
-- `BRITIVE_API_TOKEN`: An API token generated at `https://{{tenant}}.britive-app.com/admin/security/api-tokens`. See the **Security** [**Creating API token**](https://docs.britive.com/v1/docs/introduction-security#creating-api-token) documentation for more details.
 - `APP_GROUP`: The name of at least one Google Workspace group that should be included in the scan for users.
 - `GROUP_PREFIX`: The standard group name prefix of Google Workspace Groups to match. If the group names are `Britive - Team 1` and `Britive - Team 2` then the prefix will be `Britive -`.
    > **NOTE:** Both `APP_GROUP` and `GROUP_PREFIX` must be supplied even if `APP_GROUP` starts with the prefix defined in `GROUP_PREFIX`.

@@ -10,7 +10,7 @@ permissions, resources and resource profiles.
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env                       # BRITIVE_TENANT, BRITIVE_API_TOKEN
+eval "$(pybritive tokens create --tenant <tenant> --mode env)"
 cp data_input-template.yaml data_input.yaml   # gitignored; edit
 ```
 

@@ -23,11 +23,9 @@ import json
 import os
 import re
 import sys
-from pathlib import Path
 
 import boto3
 from botocore.exceptions import ClientError
-from dotenv import load_dotenv
 
 from britive.britive import Britive
 
@@ -245,7 +243,6 @@ class BritiveAwsIntegration:
 
 
 def main() -> None:
-    load_dotenv(Path(__file__).with_name(".env"))
     tenant_default = os.getenv("BRITIVE_TENANT")
 
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -273,7 +270,7 @@ def main() -> None:
         parser.error("--tenant or BRITIVE_TENANT is required")
     token = os.getenv("BRITIVE_API_TOKEN")
     if not token:
-        parser.error("BRITIVE_API_TOKEN is required (environment or .env)")
+        parser.error("BRITIVE_API_TOKEN is required in the process environment")
     if not 3600 <= args.max_session_duration <= 43200:
         parser.error("--max-session-duration must be between 3600 and 43200")
     if args.account_access and not ACCOUNT_ACCESS_ARN.match(args.account_access):

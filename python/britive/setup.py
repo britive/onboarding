@@ -3,7 +3,7 @@
 tags, applications with environments and profiles, notification mediums,
 broker pools, and resource types with permissions, resources and profiles.
 
-Environment (or .env next to this file): BRITIVE_TENANT, BRITIVE_API_TOKEN.
+Environment: BRITIVE_TENANT, BRITIVE_API_TOKEN.
 Input: a YAML file shaped like data_input-template.yaml (default
 data_input.yaml next to this file, gitignored).
 
@@ -20,7 +20,6 @@ from pathlib import Path
 import jmespath
 import yaml
 from colorama import Fore, Style
-from dotenv import load_dotenv
 
 from britive.britive import Britive
 
@@ -198,8 +197,6 @@ class TenantBootstrap:
 
 def main() -> None:
     here = Path(__file__).parent
-    load_dotenv(here / ".env")
-
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("-i", "--idps", action="store_true", help="identity providers")
     parser.add_argument("-u", "--users", action="store_true", help="users")
@@ -219,7 +216,10 @@ def main() -> None:
 
     tenant, token = os.getenv("BRITIVE_TENANT"), os.getenv("BRITIVE_API_TOKEN")
     if not tenant or not token:
-        parser.error("BRITIVE_TENANT and BRITIVE_API_TOKEN are required (environment or .env)")
+        parser.error(
+            "BRITIVE_TENANT and BRITIVE_API_TOKEN are required; run "
+            "eval \"$(pybritive tokens create --tenant <tenant> --mode env)\" first"
+        )
 
     try:
         with open(args.data_file, encoding="utf-8") as fh:
