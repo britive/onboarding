@@ -14,7 +14,7 @@ Product steps: [Britive AWS onboarding guide](https://docs.britive.com/docs/appl
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env            # BRITIVE_TENANT, BRITIVE_API_TOKEN
+eval "$(pybritive tokens create --tenant <tenant> --mode env)"
 export AWS_PROFILE=<profile for the target account>
 ```
 

@@ -2,7 +2,8 @@
 
 Scripts that use the [`britive`](https://pypi.org/project/britive/) SDK and
 cloud SDKs to do the repetitive part of onboarding. Each directory is
-self-contained: its own `requirements.txt`, `README.md` and `.env.example`.
+self-contained: its own `requirements.txt` and `README.md` (and, where needed, explicit
+non-Britive configuration templates).
 
 | Directory | What it does | Pairs with |
 | --------- | ------------ | ---------- |
@@ -15,9 +16,9 @@ self-contained: its own `requirements.txt`, `README.md` and `.env.example`.
 
 ## Conventions
 
-- Credentials come from environment variables (`BRITIVE_TENANT`,
-  `BRITIVE_API_TOKEN`, cloud SDK defaults) or an ignored `.env` next to the
-  script. Nothing is read from a file in the repository.
+- For scripts that need only Britive credentials, create temporary environment variables with
+  `eval "$(pybritive tokens create --tenant <tenant> --mode env)"`; do not create `.env` files.
+  Components with additional cloud or service configuration may still use an ignored explicit file.
 - Every script takes `--help`; dry-run flags never call a write API.
 - Python 3.10+; `pip install -r requirements.txt` inside each directory.
 
@@ -25,6 +26,5 @@ self-contained: its own `requirements.txt`, `README.md` and `.env.example`.
 cd python/aws
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env     # then edit
 python3 setup_aws.py --help
 ```
